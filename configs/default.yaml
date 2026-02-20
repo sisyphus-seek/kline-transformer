@@ -1,0 +1,41 @@
+# Model Architecture
+vocab_size: 22
+d_model: 128
+nhead: 4
+num_encoder_layers: 3
+dim_feedforward: 512
+dropout: 0.1
+
+# Sequence
+max_seq_length: 6000
+kline_window_size: 500
+
+# Output
+num_classes: 3
+
+# Training
+batch_size: 8
+learning_rate: 0.0001
+num_epochs: 50
+warmup_steps: 1000
+weight_decay: 0.01
+gradient_clip: 1.0
+
+# Data
+train_test_split: 0.8
+val_split: 0.1
+
+# Device
+device: cuda
+
+# Logging
+log_interval: 10
+save_interval: 5
+
+# Paths
+model_dir: models
+log_dir: logs
+data_dir: data
+
+# Random seed
+seed: 42
