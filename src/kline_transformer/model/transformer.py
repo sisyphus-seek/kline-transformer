@@ -180,13 +180,12 @@ class KLineTransformer(nn.Module):
         # Transformer encoder
         x = self.transformer_encoder(
             x,
-            src_mask=src_mask,
             src_key_padding_mask=src_key_padding_mask,
         )  # (batch_size, seq_len, d_model)
 
         # Global average pooling over sequence
         # Use padding mask to exclude padding tokens from average
-        mask = ~src_key_padding_mask.unsqueeze(-1).float()  # (batch_size, seq_len, 1)
+        mask = (~src_key_padding_mask).float().unsqueeze(-1)  # (batch_size, seq_len, 1)
         x = (x * mask).sum(dim=1) / mask.sum(dim=1).clamp(min=1.0)  # (batch_size, d_model)
 
         # Classification
